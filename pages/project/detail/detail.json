@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "账本详情",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "balance-bar": "/components/balance-bar/index"
+  }
+}

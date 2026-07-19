@@ -1,0 +1,49 @@
+<view class="page">
+  <!-- 用户卡 -->
+  <view class="user-card card fade-up">
+    <view class="avatar u-avatar" style="background: {{userColor}};">{{userInitial}}</view>
+    <view class="u-info">
+      <view class="u-name" bindtap="editNickname">
+        {{user.userName || '朋友'}}
+        <text wx:if="{{dataMode === 'local'}}" class="u-edit-hint"> 编辑</text>
+      </view>
+      <view class="u-sub faint">{{user.email || (dataMode === 'local' ? '本地用户' : '微信用户')}}</view>
+    </view>
+  </view>
+
+  <!-- 条目 -->
+  <view class="card menu fade-up">
+    <view class="m-row between" bindtap="switchDataMode">
+      <view>
+        <view class="m-title">数据模式</view>
+        <view class="m-sub faint">{{dataMode === 'local' ? '本地存储 · 离线可用' : '服务器 · localhost:8080'}}</view>
+      </view>
+      <view class="m-toggle {{dataMode === 'server' ? 'm-toggle-on' : ''}}">
+        <view class="m-toggle-knob"></view>
+      </view>
+    </view>
+    <view class="m-row between m-last" bindtap="about">
+      <view class="m-title">关于拼账</view>
+      <text class="m-arrow faint">›</text>
+    </view>
+  </view>
+
+  <view class="logout" bindtap="logout">退出登录</view>
+
+  <!-- 关于 -->
+  <view wx:if="{{aboutShow}}" class="mask" bindtap="closeAbout" catchtouchmove="noop">
+    <view class="about-card" catchtap="noop">
+      <!-- 平衡条 Logo：三颗圆点归于中线 -->
+      <view class="logo-track">
+        <view class="logo-zero"></view>
+        <view class="logo-dot logo-dot-a"></view>
+        <view class="logo-dot logo-dot-b"></view>
+        <view class="logo-dot logo-dot-c"></view>
+      </view>
+      <view class="about-name">拼账</view>
+      <view class="about-slogan faint">让每笔糊涂账都归零</view>
+      <view class="about-ver faint">v2.0.0{{dataMode === 'local' ? ' · 本地模式' : ''}}</view>
+      <view class="btn btn-ghost about-ok" bindtap="closeAbout">好的</view>
+    </view>
+  </view>
+</view>

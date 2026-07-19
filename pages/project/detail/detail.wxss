@@ -1,0 +1,101 @@
+.page { padding: 24rpx 32rpx 0; }
+
+.head { padding: 8rpx 0 24rpx; }
+.title { font-size: 40rpx; font-weight: 700; }
+.stats-link { font-size: 26rpx; color: var(--brand); font-weight: 500; padding: 12rpx 0 12rpx 24rpx; }
+.desc { font-size: 24rpx; margin-top: 8rpx; }
+.member-scroll { margin-top: 24rpx; white-space: nowrap; }
+.member-row { display: inline-flex; align-items: center; }
+.m-chip { width: 64rpx; height: 64rpx; font-size: 26rpx; margin-right: 16rpx; border: 3rpx solid #fff; }
+.m-add {
+  width: 64rpx; height: 64rpx;
+  border-radius: 50%;
+  border: 2rpx dashed var(--ink3);
+  color: var(--ink3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx;
+}
+
+/* 结算摘要条 */
+.settle-card { padding: 28rpx 32rpx; margin-bottom: 32rpx; }
+.p-card-hover { background: #FAFAFD; }
+.settle-title { font-size: 28rpx; font-weight: 600; }
+.settle-more { font-size: 24rpx; }
+.settle-conclusion { margin-top: 20rpx; font-size: 26rpx; color: var(--ink2); }
+.settle-amt { color: var(--ink); font-size: 30rpx; }
+
+.sk { padding: 32rpx; margin-bottom: 24rpx; }
+
+/* 时间流 */
+.day-group { margin-bottom: 32rpx; }
+.day-head { padding: 0 8rpx 16rpx; }
+.day-label { font-size: 26rpx; font-weight: 600; color: var(--ink2); }
+.day-total { font-size: 22rpx; }
+.rec-card { padding: 0 24rpx; }
+.rec { padding: 24rpx 0; border-bottom: 1rpx solid var(--line); }
+.rec-last { border-bottom: none; }
+.rec-badge {
+  width: 72rpx; height: 72rpx;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34rpx;
+  flex-shrink: 0;
+}
+.rec-main { flex: 1; margin-left: 20rpx; min-width: 0; }
+.rec-title { font-size: 28rpx; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-sub { font-size: 22rpx; margin-top: 6rpx; }
+.rec-amounts { text-align: right; flex-shrink: 0; }
+.rec-amount { font-size: 32rpx; }
+.rec-per { font-size: 20rpx; margin-top: 4rpx; }
+
+.empty { text-align: center; padding: 96rpx 0; }
+.empty-emoji { font-size: 80rpx; }
+.empty-title { font-size: 30rpx; font-weight: 600; margin-top: 24rpx; }
+.empty-sub { font-size: 24rpx; margin-top: 12rpx; }
+
+/* 底部按钮 */
+.footer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx 32rpx;
+  background: rgba(244, 245, 247, .92);
+  backdrop-filter: blur(20rpx);
+}
+.footer-btn { flex: 1; }
+
+/* 半屏成员管理 */
+.mask {
+  position: fixed; inset: 0;
+  background: rgba(24, 27, 35, .45);
+  z-index: 100;
+  display: flex; align-items: flex-end;
+}
+.sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 32rpx 24rpx;
+  box-sizing: border-box;
+  animation: sheet-up .25s ease both;
+}
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; text-align: center; }
+.ms-input { gap: 16rpx; margin-bottom: 24rpx; }
+.ms-field { flex: 1; }
+.ms-add {
+  height: 96rpx; padding: 0 36rpx;
+  display: flex; align-items: center;
+  border-radius: 20rpx;
+  background: var(--brand); color: #fff;
+  font-weight: 600; font-size: 28rpx;
+}
+.ms-add:active { background: var(--brand-deep); }
+.ms-add-off { opacity: .4; }
+.ms-list { max-height: 480rpx; }
+.ms-item { padding: 20rpx 8rpx; border-bottom: 1rpx solid var(--line); }
+.ms-item:last-child { border-bottom: none; }
+.chip-a { width: 56rpx; height: 56rpx; font-size: 24rpx; }
+.ms-name { font-size: 28rpx; margin-left: 20rpx; }
+.ms-del { font-size: 24rpx; color: var(--neg); padding: 12rpx 16rpx; }

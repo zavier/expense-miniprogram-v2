@@ -1,0 +1,85 @@
+.page { display: flex; flex-direction: column; height: 100vh; }
+.form-scroll { flex: 1; padding: 0 32rpx; box-sizing: border-box; }
+
+/* 金额 Hero */
+.amount-hero { text-align: center; padding: 48rpx 0 40rpx; }
+.amount-line { display: flex; align-items: baseline; justify-content: center; }
+.amount-symbol { font-size: 44rpx; margin-right: 8rpx; }
+.amount-input {
+  min-width: 220rpx;
+  max-width: 560rpx;
+  font-size: 88rpx;
+  line-height: 1;
+  height: 100rpx;
+}
+.amount-ph { color: var(--ink3); }
+.amount-per { font-size: 24rpx; margin-top: 16rpx; }
+
+/* 表单块 */
+.block { margin-bottom: 36rpx; }
+.block-label { font-size: 26rpx; font-weight: 600; color: var(--ink2); margin-bottom: 18rpx; }
+.block-label-row { margin-bottom: 18rpx; }
+.block-label-row .block-label { margin-bottom: 0; }
+
+/* 付款人 */
+.payer-row { display: inline-flex; padding: 4rpx; }
+.payer {
+  display: flex; flex-direction: column; align-items: center;
+  width: 120rpx;
+  padding: 16rpx 0;
+  border-radius: 20rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+.payer-on { border-color: var(--brand); background: var(--brand-soft); }
+.payer-a { width: 72rpx; height: 72rpx; font-size: 30rpx; }
+.payer-name { font-size: 22rpx; margin-top: 10rpx; color: var(--ink2); }
+.payer-on .payer-name { color: var(--brand); font-weight: 600; }
+
+/* 参与人 */
+.select-all { font-size: 24rpx; color: var(--brand); padding: 8rpx 0 8rpx 24rpx; }
+.consumer-chips { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.c-chip {
+  padding: 16rpx 32rpx;
+  border-radius: 999rpx;
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  font-size: 26rpx;
+  color: var(--ink2);
+}
+.c-chip-on {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* 类型 */
+.type-grid { display: flex; flex-wrap: wrap; }
+.type-item {
+  width: 25%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16rpx 0;
+}
+.type-badge {
+  width: 88rpx; height: 88rpx;
+  border-radius: 32rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40rpx;
+  border: 3rpx solid transparent;
+  box-sizing: border-box;
+  transition: transform .12s ease;
+}
+.type-on .type-badge { border-color: var(--brand); transform: scale(1.06); }
+.type-name { font-size: 22rpx; color: var(--ink2); margin-top: 10rpx; }
+.type-on .type-name { color: var(--brand); font-weight: 600; }
+.custom-type { margin-top: 20rpx; }
+
+.date-field { display: flex; align-items: center; font-size: 30rpx; }
+
+/* 底部保存 */
+.footer {
+  background: var(--card);
+  border-top: 1rpx solid var(--line);
+  padding: 16rpx 32rpx;
+}

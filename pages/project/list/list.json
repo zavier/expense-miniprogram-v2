@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "拼账",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "balance-bar": "/components/balance-bar/index"
+  }
+}

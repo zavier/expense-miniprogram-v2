@@ -1,0 +1,70 @@
+<view class="page">
+  <!-- 只读横幅 -->
+  <view class="banner fade-up" wx:if="{{!error}}">
+    {{isLocal ? '📱 本机预览 · 仅自己可见' : '👋 来自好友分享的账单 · 只读'}}
+  </view>
+
+  <!-- 错误态 -->
+  <view wx:if="{{error}}" class="empty" style="padding-top: 200rpx;">
+    <view class="empty-emoji">📱</view>
+    <view class="empty-title">无法查看</view>
+    <view class="empty-sub faint" style="white-space: pre-line;">{{error}}</view>
+  </view>
+
+  <block wx:if="{{!error}}">
+
+  <view class="head fade-up">
+    <view class="title">{{project.projectName}}</view>
+    <view class="desc faint" wx:if="{{project.projectDesc}}">{{project.projectDesc}}</view>
+  </view>
+
+  <!-- 结算摘要 -->
+  <view class="card settle fade-up" wx:if="{{!loading}}">
+    <view class="settle-title">结算单</view>
+    <balance-bar members="{{balance}}" size="full" animate="{{true}}" />
+    <view class="rows">
+      <view wx:for="{{rows}}" wx:key="member" class="s-row between">
+        <view class="row">
+          <view class="avatar s-a" style="background: {{item.color}};">{{item.member[0]}}</view>
+          <text class="s-name">{{item.member}}</text>
+        </view>
+        <view class="row">
+          <text class="faint s-sub">实付 ¥{{item.paidText}}</text>
+          <view wx:if="{{item.netAmount > 0.005}}" class="badge-pos">应收 ¥{{item.netText}}</view>
+          <view wx:elif="{{item.netAmount < -0.005}}" class="badge-neg">应付 ¥{{item.netText}}</view>
+          <view wx:else class="badge-pos">已结清</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录时间流（只读） -->
+  <view wx:for="{{groups}}" wx:key="date" class="day-group fade-up">
+    <view class="day-head between">
+      <text class="day-label">{{item.label}} {{item.week}}</text>
+      <text class="day-total faint">小计 ¥{{item.totalText}}</text>
+    </view>
+    <view class="card rec-card">
+      <view wx:for="{{item.records}}" wx:for-item="r" wx:key="recordId" class="rec row {{index === item.records.length - 1 ? 'rec-last' : ''}}">
+        <view class="rec-badge" style="background: {{r.meta.bg}};">{{r.meta.emoji}}</view>
+        <view class="rec-main">
+          <view class="rec-title">{{r.remark || r.expenseType}}</view>
+          <view class="rec-sub faint">{{r.payMember}} 付 · {{r.consumers.length}} 人均分</view>
+        </view>
+        <view class="num rec-amount">¥{{r.amountText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !groups.length}}" class="empty">
+    <view class="empty-emoji">🧾</view>
+    <view class="empty-title">这个账本还没有记录</view>
+  </view>
+
+  </block>
+
+  <view class="cta safe-bottom">
+    <button class="btn btn-primary" bindtap="goHome">我也要用拼账</button>
+  </view>
+  <view style="height: 140rpx;"></view>
+</view>

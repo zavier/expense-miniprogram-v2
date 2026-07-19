@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "分享的账单",
+  "usingComponents": {
+    "balance-bar": "/components/balance-bar/index"
+  }
+}

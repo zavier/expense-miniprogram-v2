@@ -1,0 +1,60 @@
+.bb { width: 100%; }
+
+.bb-track {
+  position: relative;
+  background: var(--line);
+  border-radius: 999rpx;
+}
+.bb-mini .bb-track { height: 10rpx; }
+.bb-full .bb-track { height: 14rpx; }
+
+.bb-zero {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--ink3);
+  border-radius: 2rpx;
+  z-index: 1;
+}
+.bb-mini .bb-zero { width: 2rpx; height: 18rpx; }
+.bb-full .bb-zero { width: 3rpx; height: 30rpx; }
+
+.bb-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ink3);
+  border: 3rpx solid #fff;
+  box-sizing: border-box;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bb-mini .bb-dot { width: 20rpx; height: 20rpx; }
+.bb-full .bb-dot { width: 56rpx; height: 56rpx; border-width: 4rpx; }
+
+.bb-dot.bb-pos { background: var(--pos); }
+.bb-dot.bb-neg { background: var(--neg); }
+
+/* 归零态：圆点合成中线上的一颗绿点 */
+.bb-dot.bb-settled { background: var(--pos); left: 50% !important; }
+
+.bb-anim { transition: left .6s cubic-bezier(.22, .9, .3, 1); }
+
+.bb-dot-text { color: #fff; font-size: 22rpx; font-weight: 600; }
+
+.bb-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: var(--ink2);
+}
+.bb-legend-side { display: flex; align-items: center; }
+.bb-swatch { width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 10rpx; }
+.bb-swatch-neg { background: var(--neg); }
+.bb-swatch-pos { background: var(--pos); }

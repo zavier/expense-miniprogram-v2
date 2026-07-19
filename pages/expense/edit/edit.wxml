@@ -1,0 +1,93 @@
+<view class="page">
+  <scroll-view scroll-y class="form-scroll" enhanced show-scrollbar="{{false}}">
+    <!-- 金额 Hero（系统数字键盘） -->
+    <view class="amount-hero">
+      <view class="amount-line">
+        <text class="amount-symbol num">¥</text>
+        <input
+          class="amount-input num"
+          type="digit"
+          placeholder="0.00"
+          placeholder-class="amount-ph"
+          value="{{amount}}"
+          bindinput="onAmount"
+          focus="{{!isEdit}}"
+        />
+      </view>
+      <view class="amount-per faint" wx:if="{{perText}}">人均 ¥{{perText}}</view>
+    </view>
+
+    <!-- 付款人 -->
+    <view class="block">
+      <view class="block-label">谁付的钱</view>
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="payer-row">
+          <view
+            wx:for="{{members}}"
+            wx:key="*this"
+            class="payer {{payMember === item ? 'payer-on' : ''}}"
+            bindtap="selectPayer"
+            data-name="{{item}}"
+          >
+            <view class="avatar payer-a" style="background: {{payMember === item ? '#5A5FE9' : '#9BA1AF'}};">{{item[0]}}</view>
+            <text class="payer-name">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 参与人 -->
+    <view class="block">
+      <view class="between block-label-row">
+        <view class="block-label">谁一起花</view>
+        <view class="select-all {{allSelected ? 'select-all-on' : ''}}" bindtap="toggleAll">{{allSelected ? '取消全选' : '全选'}}</view>
+      </view>
+      <view class="consumer-chips">
+        <view
+          wx:for="{{members}}"
+          wx:key="*this"
+          class="c-chip {{consumersMap[item] ? 'c-chip-on' : ''}}"
+          bindtap="toggleConsumer"
+          data-name="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 类型 -->
+    <view class="block">
+      <view class="block-label">花在哪</view>
+      <view class="type-grid">
+        <view
+          wx:for="{{typeList}}"
+          wx:key="name"
+          class="type-item {{expenseType === item.name ? 'type-on' : ''}}"
+          bindtap="selectType"
+          data-name="{{item.name}}"
+        >
+          <view class="type-badge" style="background: {{item.bg}};">{{item.emoji}}</view>
+          <text class="type-name">{{item.name}}</text>
+        </view>
+      </view>
+      <input wx:if="{{expenseType === '其他'}}" class="field custom-type" placeholder="自定义类型名（选填）" maxlength="8" value="{{customType}}" bindinput="onCustomType" />
+    </view>
+
+    <!-- 日期 & 备注 -->
+    <view class="block">
+      <view class="block-label">什么时候</view>
+      <picker mode="date" value="{{payDate}}" bindchange="onDate">
+        <view class="field date-field between">
+          <text>{{payDate}}</text>
+          <text class="faint">›</text>
+        </view>
+      </picker>
+      <view class="block-label" style="margin-top: 28rpx;">备注 <text class="faint" style="font-weight: 400;">选填</text></view>
+      <input class="field" placeholder="一句话说明这笔开销" maxlength="30" value="{{remark}}" bindinput="onRemark" />
+    </view>
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部保存 -->
+  <view class="footer safe-bottom">
+    <button class="btn btn-primary" disabled="{{!canSave}}" bindtap="save" loading="{{saving}}">{{isEdit ? '保存' : '记好'}}</button>
+  </view>
+</view>

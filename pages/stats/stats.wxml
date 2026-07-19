@@ -1,0 +1,67 @@
+<view class="page">
+  <!-- 总览 -->
+  <view class="card total-card fade-up">
+    <view class="faint total-label">总支出</view>
+    <view class="num total-num">¥{{summary.totalText}}</view>
+    <view class="faint total-sub">{{summary.recordCount}} 笔 · {{summary.memberCount}} 人 · 人均 ¥{{summary.perText}}</view>
+  </view>
+
+  <!-- 类型占比 -->
+  <view class="card block fade-up" wx:if="{{byType.length}}">
+    <view class="block-title">花在哪</view>
+    <view class="donut-wrap row">
+      <canvas type="2d" id="donut" class="donut"></canvas>
+      <view class="legend">
+        <view wx:for="{{byType}}" wx:key="type" class="lg-row between">
+          <view class="row">
+            <view class="lg-dot" style="background: {{item.color}};"></view>
+            <text class="lg-name">{{item.meta.emoji}} {{item.type}}</text>
+          </view>
+          <view class="row">
+            <text class="num lg-amt">¥{{item.amountText}}</text>
+            <text class="faint lg-pct">{{item.percentage}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成员贡献 -->
+  <view class="card block fade-up" wx:if="{{byMember.length}}">
+    <view class="block-title">谁付得多</view>
+    <view class="legend-head row faint">
+      <view class="row"><view class="lg-dot" style="background: #5A5FE9;"></view><text>实付</text></view>
+      <view class="row" style="margin-left: 32rpx;"><view class="lg-dot" style="background: #C9CBF7;"></view><text>分摊</text></view>
+    </view>
+    <view wx:for="{{byMember}}" wx:key="member" class="rk-row">
+      <view class="between rk-top">
+        <text class="rk-name">{{item.member}}</text>
+        <text class="num rk-amt">¥{{item.paidText}}</text>
+      </view>
+      <view class="rk-track">
+        <view class="rk-bar rk-bar-paid" style="width: {{item.paidPct}}%;"></view>
+        <view class="rk-bar rk-bar-share" style="width: {{item.consumePct}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近 14 天趋势 -->
+  <view class="card block fade-up" wx:if="{{trend.length}}">
+    <view class="block-title">近 14 天</view>
+    <view class="trend">
+      <view wx:for="{{trend}}" wx:key="date" class="td-col">
+        <view class="td-bar-wrap">
+          <view class="td-bar" style="height: {{item.h}}%;"></view>
+        </view>
+        <text class="td-label faint">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!summary.recordCount}}" class="empty">
+    <view class="empty-emoji">📊</view>
+    <view class="empty-title">还没有数据</view>
+    <view class="empty-sub faint">记几笔开销后，这里会长出图表</view>
+  </view>
+  <view style="height: 48rpx;"></view>
+</view>

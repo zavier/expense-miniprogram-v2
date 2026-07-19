@@ -1,0 +1,59 @@
+.page { padding: 24rpx 32rpx 0; }
+
+.total-card { padding: 40rpx 32rpx; margin-bottom: 24rpx; }
+.total-label { font-size: 24rpx; }
+.total-num { font-size: 64rpx; margin-top: 8rpx; }
+.total-sub { font-size: 24rpx; margin-top: 12rpx; }
+
+.block { padding: 32rpx; margin-bottom: 24rpx; }
+.block-title { font-size: 30rpx; font-weight: 600; margin-bottom: 24rpx; }
+
+/* 环图 */
+.donut-wrap { align-items: center; }
+.donut { width: 240rpx; height: 240rpx; flex-shrink: 0; }
+.legend { flex: 1; margin-left: 32rpx; }
+.lg-row { padding: 10rpx 0; }
+.lg-dot { width: 16rpx; height: 16rpx; border-radius: 6rpx; margin-right: 12rpx; }
+.lg-name { font-size: 24rpx; }
+.lg-amt { font-size: 24rpx; }
+.lg-pct { font-size: 20rpx; width: 72rpx; text-align: right; }
+
+/* 成员贡献 */
+.legend-head { font-size: 22rpx; margin-bottom: 20rpx; }
+.rk-row { margin-bottom: 24rpx; }
+.rk-row:last-child { margin-bottom: 0; }
+.rk-top { margin-bottom: 10rpx; }
+.rk-name { font-size: 26rpx; font-weight: 500; }
+.rk-amt { font-size: 26rpx; }
+.rk-track {
+  position: relative;
+  height: 16rpx;
+  background: var(--bg);
+  border-radius: 999rpx;
+}
+.rk-bar { position: absolute; left: 0; top: 0; height: 16rpx; border-radius: 999rpx; }
+.rk-bar-share { background: #C9CBF7; }
+.rk-bar-paid { background: var(--brand); height: 6rpx; top: 5rpx; }
+
+/* 趋势 */
+.trend { display: flex; align-items: flex-end; height: 200rpx; }
+.td-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.td-bar-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.td-bar {
+  width: 16rpx;
+  background: var(--brand);
+  border-radius: 999rpx;
+  opacity: .85;
+}
+.td-label {
+  font-size: 18rpx;
+  margin-top: 10rpx;
+  /* 无日期的标签也占位，保证所有柱子底边对齐 */
+  height: 26rpx;
+  line-height: 26rpx;
+}
+
+.empty { text-align: center; padding: 96rpx 0; }
+.empty-emoji { font-size: 80rpx; }
+.empty-title { font-size: 30rpx; font-weight: 600; margin-top: 24rpx; }
+.empty-sub { font-size: 24rpx; margin-top: 12rpx; }

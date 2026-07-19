@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 平衡条 Hero -->
+  <view class="hero card fade-up">
+    <view class="hero-title">{{settled ? '🎉 已全部结清' : '距离归零'}}</view>
+    <view class="hero-num num" wx:if="{{!settled}}">¥{{unsettledText}}</view>
+    <view class="hero-sub faint" wx:if="{{!settled}}">共 {{transfers.length}} 笔转账即可全部结清</view>
+    <view class="hero-sub faint" wx:else>谁也不欠谁，下次继续约</view>
+    <view style="margin-top: 40rpx;">
+      <balance-bar members="{{balance}}" size="full" animate="{{true}}" />
+    </view>
+  </view>
+
+  <!-- 转账方案 -->
+  <view class="card block fade-up" wx:if="{{transfers.length}}">
+    <view class="between block-head">
+      <view class="block-title">转账方案</view>
+      <view class="copy-all" bindtap="copyAll">一键复制</view>
+    </view>
+    <view wx:for="{{transfers}}" wx:key="index" class="t-row between {{index === transfers.length - 1 ? 't-last' : ''}}">
+      <view class="row t-names">
+        <view class="avatar t-a" style="background: {{item.fromColor}};">{{item.from[0]}}</view>
+        <text class="t-name">{{item.from}}</text>
+        <view class="t-arrow"></view>
+        <view class="avatar t-a" style="background: {{item.toColor}};">{{item.to[0]}}</view>
+        <text class="t-name">{{item.to}}</text>
+      </view>
+      <view class="row">
+        <text class="num t-amt">¥{{item.amountText}}</text>
+        <text class="t-copy" catchtap="copyOne" data-index="{{index}}">复制</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成员净额 -->
+  <view class="card block fade-up">
+    <view class="block-head"><view class="block-title">每人细账</view></view>
+    <view wx:for="{{rows}}" wx:key="member" class="m-block {{index === rows.length - 1 ? 't-last' : ''}}">
+      <view class="m-row between" bindtap="toggleExpand" data-index="{{index}}">
+        <view class="row">
+          <view class="avatar t-a" style="background: {{item.color}};">{{item.member[0]}}</view>
+          <view>
+            <view class="m-name">{{item.member}}</view>
+            <view class="m-sub faint">实付 ¥{{item.paidText}} · 分摊 ¥{{item.consumeText}}</view>
+          </view>
+        </view>
+        <view class="row">
+          <view wx:if="{{item.netAmount > 0.005}}" class="badge-pos">应收 ¥{{item.netText}}</view>
+          <view wx:elif="{{item.netAmount < -0.005}}" class="badge-neg">应付 ¥{{item.netText}}</view>
+          <view wx:else class="badge-pos">已结清</view>
+          <text class="m-caret faint">{{item.expanded ? '▴' : '▾'}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.expanded}}" class="m-details">
+        <view wx:for="{{item.details}}" wx:for-item="d" wx:key="recordId" class="d-row between">
+          <view class="row d-left">
+            <text class="d-emoji">{{d.meta.emoji}}</text>
+            <text class="d-title">{{d.remark || d.expenseType}}</text>
+            <text class="d-role faint">{{d.roleText}}</text>
+          </view>
+          <text class="d-amt num {{d.role !== 'consume' ? 'd-pos' : ''}}">{{d.amountLabel}}</text>
+        </view>
+        <view wx:if="{{!item.details.length}}" class="d-empty faint">没有相关记录</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions safe-bottom">
+    <button wx:if="{{!isLocal}}" class="btn btn-primary act-btn" open-type="share">分享结算单</button>
+  </view>
+  <view style="height: 140rpx;"></view>
+</view>

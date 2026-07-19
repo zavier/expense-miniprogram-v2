@@ -1,0 +1,79 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 64rpx;
+  box-sizing: border-box;
+}
+
+.brand { padding-top: 220rpx; text-align: center; }
+
+/* 平衡条 Logo（与「我的-关于」同款，此处为大号） */
+.logo-track {
+  position: relative;
+  height: 14rpx;
+  background: var(--line);
+  border-radius: 999rpx;
+  margin: 0 80rpx 64rpx;
+}
+.logo-zero {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4rpx; height: 34rpx;
+  background: var(--ink3);
+}
+.logo-dot {
+  position: absolute; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52rpx; height: 52rpx;
+  border-radius: 50%;
+  border: 5rpx solid var(--bg);
+  box-sizing: border-box;
+  animation: dot-home 1.2s cubic-bezier(.22, .9, .3, 1) both;
+}
+.logo-dot-a { left: 12%; background: var(--neg); animation-delay: .1s; }
+.logo-dot-b { left: 50%; background: var(--pos); animation-delay: .3s; }
+.logo-dot-c { left: 88%; background: var(--brand); animation-delay: .2s; }
+@keyframes dot-home {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.brand-name { font-size: 64rpx; font-weight: 700; letter-spacing: 8rpx; }
+.brand-slogan { font-size: 28rpx; color: var(--ink2); margin-top: 20rpx; }
+
+.actions { margin-top: 140rpx; }
+.local-hint {
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--pos);
+  padding: 48rpx 0;
+}
+.pw-entry {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--ink2);
+  padding: 32rpx 0;
+}
+.pw-form { margin-top: 8rpx; }
+.pw-field { margin-bottom: 20rpx; }
+.pw-switch {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--brand);
+  padding: 28rpx 0;
+}
+
+.local-back {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--ink2);
+  padding: 36rpx 0;
+}
+
+.foot {
+  margin-top: auto;
+  text-align: center;
+  font-size: 22rpx;
+  padding-bottom: 64rpx;
+}

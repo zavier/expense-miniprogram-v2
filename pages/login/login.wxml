@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="brand fade-up">
+    <!-- 平衡条 Logo：散落的圆点归于中线 -->
+    <view class="logo-track">
+      <view class="logo-zero"></view>
+      <view class="logo-dot logo-dot-a"></view>
+      <view class="logo-dot logo-dot-b"></view>
+      <view class="logo-dot logo-dot-c"></view>
+    </view>
+    <view class="brand-name">拼账</view>
+    <view class="brand-slogan">让每笔糊涂账都归零</view>
+  </view>
+
+  <view class="actions fade-up">
+    <button wx:if="{{!isLocal}}" class="btn btn-primary" bindtap="wechatLogin" loading="{{loading}}">微信一键登录</button>
+    <view wx:if="{{isLocal}}" class="local-hint">本地模式 · 无需登录，直接使用</view>
+    <view wx:if="{{!isLocal}}" class="pw-entry" bindtap="togglePw">{{pwOpen ? '收起' : '使用账号密码登录'}}</view>
+
+    <view wx:if="{{pwOpen && !isLocal}}" class="pw-form fade-up">
+      <input class="field pw-field" placeholder="用户名" value="{{username}}" bindinput="onUsername" />
+      <input wx:if="{{isRegister}}" class="field pw-field" placeholder="邮箱" value="{{email}}" bindinput="onEmail" />
+      <input class="field pw-field" password placeholder="密码" value="{{password}}" bindinput="onPassword" />
+      <button class="btn btn-ghost" bindtap="passwordSubmit" loading="{{loading}}">{{isRegister ? '注册并登录' : '登录'}}</button>
+      <view class="pw-switch" bindtap="toggleMode">{{isRegister ? '已有账号？去登录' : '没有账号？去注册'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!isLocal}}" class="local-back" bindtap="switchToLocal">暂不登录，使用本地模式</view>
+
+  <view class="foot faint">登录即代表同意《用户协议》与《隐私政策》</view>
+</view>

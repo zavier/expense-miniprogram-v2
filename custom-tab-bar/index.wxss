@@ -1,0 +1,131 @@
+/* 自定义 tabBar 渲染在 page 节点之外，app.wxss 里定义在 page 选择器上的
+   设计令牌无法继承进来，必须在组件顶层节点重声明。
+   取值与 app.wxss / DESIGN.md §1 保持一致，改令牌时两处同步。 */
+.tabbar, .mask {
+  --bg: #F4F5F7;
+  --ink3: #9BA1AF;
+  --brand: #5A5FE9;
+  --brand-deep: #474BDB;
+  --brand-soft: #EEF0FE;
+  --line: #EBECF1;
+}
+
+.tabbar {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border-top: 1rpx solid var(--line);
+  position: relative;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0 8rpx;
+  color: var(--ink3);
+}
+.tab.on { color: var(--brand); }
+.label { font-size: 20rpx; margin-top: 4rpx; }
+
+/* --- CSS 绘制的图标（无图片资源依赖） --- */
+.icon { width: 44rpx; height: 44rpx; position: relative; }
+
+.icon-books {
+  border: 3rpx solid var(--ink3);
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+.icon-books-inner {
+  position: absolute;
+  left: 8rpx; top: 8rpx; bottom: 8rpx;
+  width: 3rpx;
+  background: var(--ink3);
+}
+.icon-on.icon-books { border-color: var(--brand); }
+.icon-on .icon-books-inner { background: var(--brand); }
+
+.icon-me { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.icon-me-head {
+  width: 16rpx; height: 16rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--ink3);
+  box-sizing: border-box;
+}
+.icon-me-body {
+  width: 32rpx; height: 16rpx;
+  margin-top: 4rpx;
+  border: 3rpx solid var(--ink3);
+  border-bottom: none;
+  border-radius: 16rpx 16rpx 0 0;
+  box-sizing: border-box;
+}
+.icon-on .icon-me-head, .icon-on .icon-me-body { border-color: var(--brand); }
+
+/* --- 中间凸起「记一笔」 --- */
+.tab-center { overflow: visible; }
+.plus {
+  width: 92rpx; height: 92rpx;
+  margin-top: -46rpx;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 8rpx solid #fff;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 8rpx 24rpx rgba(90, 95, 233, .35);
+  transition: transform .12s ease;
+}
+.plus:active { transform: scale(.94); background: var(--brand-deep); }
+.plus-v, .plus-h {
+  position: absolute;
+  left: 50%; top: 50%;
+  background: #fff;
+  border-radius: 4rpx;
+  transform: translate(-50%, -50%);
+}
+.plus-v { width: 6rpx; height: 36rpx; }
+.plus-h { width: 36rpx; height: 6rpx; }
+.center-label { margin-top: 2rpx; }
+
+/* --- 半屏账本选择器 --- */
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 27, 35, .45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 32rpx 24rpx;
+  box-sizing: border-box;
+  animation: sheet-up .25s ease both;
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; text-align: center; }
+.sheet-list { max-height: 560rpx; }
+.sheet-item {
+  padding: 28rpx 24rpx;
+  border-radius: 20rpx;
+  background: var(--bg);
+  margin-bottom: 16rpx;
+}
+.sheet-item:active { background: var(--brand-soft); }
+.sheet-item-name { font-size: 30rpx; font-weight: 600; }
+.sheet-item-meta { font-size: 24rpx; margin-top: 6rpx; }
+.sheet-empty { text-align: center; padding: 48rpx 0; }
+.sheet-new {
+  text-align: center;
+  color: var(--brand);
+  font-weight: 600;
+  padding: 28rpx 0 8rpx;
+  font-size: 28rpx;
+}

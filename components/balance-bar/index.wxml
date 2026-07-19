@@ -1,0 +1,29 @@
+<!--
+  平衡条 BalanceBar —— 产品签名元素。
+  以零为中心的发散刻度带：成员圆点按净额偏移，
+  青碧=应收回（右），珊瑚=应付出（左）；全部归零时合为一条直线。
+  members: [{ member, netAmount }]
+  size: 'mini' | 'full'
+-->
+<view class="bb bb-{{size}}">
+  <view class="bb-track">
+    <view class="bb-zero"></view>
+    <view
+      wx:for="{{dots}}"
+      wx:key="member"
+      class="bb-dot {{item.netAmount > 0.005 ? 'bb-pos' : ''}} {{item.netAmount < -0.005 ? 'bb-neg' : ''}} {{settled ? 'bb-settled' : ''}} {{animate ? 'bb-anim' : ''}}"
+      style="left: {{item.left}}%; {{item.zStyle}}"
+    >
+      <text wx:if="{{size === 'full'}}" class="bb-dot-text">{{item.initial}}</text>
+    </view>
+  </view>
+  <view wx:if="{{size === 'full'}}" class="bb-legend">
+    <view class="bb-legend-side">
+      <view class="bb-swatch bb-swatch-neg"></view><text>应付出</text>
+    </view>
+    <text class="bb-legend-zero faint">0</text>
+    <view class="bb-legend-side">
+      <view class="bb-swatch bb-swatch-pos"></view><text>应收回</text>
+    </view>
+  </view>
+</view>

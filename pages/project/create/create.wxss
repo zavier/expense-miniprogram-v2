@@ -1,0 +1,36 @@
+.page { padding: 32rpx; }
+
+.group { padding: 32rpx; margin-bottom: 24rpx; position: relative; }
+.label { font-size: 28rpx; font-weight: 600; margin-bottom: 16rpx; }
+.label-opt { font-weight: 400; font-size: 24rpx; margin-left: 8rpx; }
+.hint { font-size: 24rpx; margin: -8rpx 0 16rpx; }
+.count { position: absolute; right: 56rpx; top: 100rpx; font-size: 22rpx; }
+
+.member-input { gap: 16rpx; }
+.member-field { flex: 1; }
+.add-btn {
+  height: 96rpx;
+  padding: 0 36rpx;
+  display: flex; align-items: center;
+  border-radius: 20rpx;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 28rpx;
+}
+.add-btn:active { background: var(--brand-deep); }
+.add-btn-off { opacity: .4; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 16rpx; margin-top: 24rpx; }
+.chip {
+  display: flex; align-items: center;
+  background: var(--bg);
+  border-radius: 999rpx;
+  padding: 10rpx 20rpx 10rpx 10rpx;
+}
+.chip-a { width: 48rpx; height: 48rpx; font-size: 22rpx; }
+.chip-name { font-size: 26rpx; margin: 0 12rpx; }
+.chip-x { font-size: 36rpx; color: var(--ink3); padding: 0 8rpx; line-height: 1; }
+.chips-empty { font-size: 24rpx; padding: 24rpx 0 8rpx; }
+
+.submit-area { padding: 16rpx 0 32rpx; }

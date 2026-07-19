@@ -1,0 +1,93 @@
+<view class="page">
+  <!-- 顶区 -->
+  <view class="header fade-up">
+    <view>
+      <view class="hello">{{greeting}}，{{userName}}</view>
+      <view class="sub faint">让每笔糊涂账都归零</view>
+    </view>
+    <view class="avatar me-avatar" style="background: {{userColor}};" bindtap="goMine">{{userInitial}}</view>
+  </view>
+
+  <!-- 概览条 -->
+  <view class="overview card fade-up" wx:if="{{!loading}}">
+    <view class="ov-item">
+      <view class="ov-num num">¥{{overview.totalExpenseText}}</view>
+      <view class="ov-label faint">全部账本累计支出</view>
+    </view>
+    <view class="ov-div"></view>
+    <view class="ov-item">
+      <view class="ov-num num">{{overview.activeCount}}</view>
+      <view class="ov-label faint">进行中的账本</view>
+    </view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search fade-up" wx:if="{{!loading && (projects.length || keyword)}}">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="搜索账本" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+  </view>
+
+  <!-- 骨架 -->
+  <view wx:if="{{loading}}" class="sk-list">
+    <view class="sk card" wx:for="{{[1,2]}}" wx:key="*this">
+      <view class="skeleton" style="width: 45%; height: 34rpx;"></view>
+      <view class="skeleton" style="width: 70%; height: 24rpx; margin-top: 20rpx;"></view>
+      <view class="skeleton" style="width: 100%; height: 10rpx; margin-top: 28rpx;"></view>
+    </view>
+  </view>
+
+  <!-- 账本卡片 -->
+  <view wx:if="{{!loading}}" class="list">
+    <view
+      wx:for="{{projects}}"
+      wx:key="projectId"
+      class="p-card card fade-up {{item.archived ? 'p-card-archived' : ''}}"
+      hover-class="p-card-hover"
+      bindtap="goDetail"
+      bindlongpress="onProjectLongPress"
+      data-id="{{item.projectId}}"
+    >
+      <view class="between">
+        <view class="p-name">
+          {{item.projectName}}
+          <text wx:if="{{item.archived}}" class="tag-archived">已归档</text>
+        </view>
+        <view class="avatars">
+          <view
+            wx:for="{{item.avatarList}}"
+            wx:for-item="m"
+            wx:key="*this"
+            class="avatar mini-a"
+            style="background: {{m.color}}; z-index: {{10 - index}}; margin-left: {{index === 0 ? '0' : '-12rpx'}};"
+          >{{m.initial}}</view>
+          <view wx:if="{{item.moreMember}}" class="avatar mini-a more-a">+{{item.moreMember}}</view>
+        </view>
+      </view>
+      <view class="p-desc faint" wx:if="{{item.projectDesc}}">{{item.projectDesc}}</view>
+      <view class="between p-stats">
+        <text class="faint">{{item.totalRecord}} 笔 · {{item.totalMember}} 人</text>
+        <text class="num p-total">¥{{item.totalExpenseText}}</text>
+      </view>
+      <balance-bar members="{{item.balance}}" size="mini" />
+    </view>
+
+    <!-- 新建占位卡 -->
+    <view class="new-card" bindtap="goCreate" hover-class="new-card-hover">
+      <text class="new-plus">＋</text>
+      <text class="new-text">新建账本</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!projects.length && !keyword}}" class="empty">
+      <view class="empty-emoji">🧾</view>
+      <view class="empty-title">还没有账本</view>
+      <view class="empty-sub faint">旅行、聚餐、合租……先建一个把账记起来</view>
+    </view>
+    <view wx:if="{{!projects.length && keyword}}" class="empty">
+      <view class="empty-emoji">🔍</view>
+      <view class="empty-title">没有找到「{{keyword}}」相关的账本</view>
+    </view>
+  </view>
+
+  <view class="list-bottom-gap safe-bottom"></view>
+</view>

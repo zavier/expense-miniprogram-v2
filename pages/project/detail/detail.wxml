@@ -1,0 +1,100 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="head fade-up">
+    <view class="between">
+      <view class="title">{{project.projectName}}</view>
+      <view class="stats-link" bindtap="goStats">统计 ›</view>
+    </view>
+    <view class="desc faint" wx:if="{{project.projectDesc}}">{{project.projectDesc}}</view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="member-scroll">
+      <view class="member-row">
+        <view wx:for="{{project.avatarList}}" wx:key="*this" class="avatar m-chip" style="background: {{item.color}};" bindtap="openMembers">{{item.initial}}</view>
+        <view class="m-add" bindtap="openMembers">＋</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 结算摘要条 -->
+  <view class="settle-card card fade-up" bindtap="goSettlement" hover-class="p-card-hover" wx:if="{{!loading}}">
+    <view class="between" style="margin-bottom: 20rpx;">
+      <view class="settle-title">结算进度</view>
+      <view class="settle-more faint">查看明细 ›</view>
+    </view>
+    <balance-bar members="{{balance}}" size="mini" />
+    <view class="settle-conclusion">
+      <block wx:if="{{settled}}">🎉 已全部结清，谁也不欠谁</block>
+      <block wx:else>还差 <text class="num settle-amt">¥{{unsettledText}}</text> 归零 · {{transfersCount}} 笔转账即可结清</block>
+    </view>
+  </view>
+
+  <!-- 骨架 -->
+  <view wx:if="{{loading}}">
+    <view class="card sk"><view class="skeleton" style="width: 50%; height: 30rpx;"></view><view class="skeleton" style="width: 100%; height: 10rpx; margin-top: 24rpx;"></view></view>
+    <view class="card sk" wx:for="{{[1,2,3]}}" wx:key="*this"><view class="skeleton" style="width: 100%; height: 60rpx;"></view></view>
+  </view>
+
+  <!-- 记录时间流 -->
+  <view wx:if="{{!loading}}">
+    <view wx:for="{{groups}}" wx:key="date" class="day-group fade-up">
+      <view class="day-head between">
+        <text class="day-label">{{item.label}} {{item.week}}</text>
+        <text class="day-total faint">小计 ¥{{item.totalText}}</text>
+      </view>
+      <view class="card rec-card">
+        <view
+          wx:for="{{item.records}}"
+          wx:for-item="r"
+          wx:key="recordId"
+          class="rec row {{index === item.records.length - 1 ? 'rec-last' : ''}}"
+          bindlongpress="onRecordLongPress"
+          data-record="{{r}}"
+          bindtap="noop"
+        >
+          <view class="rec-badge" style="background: {{r.meta.bg}};">{{r.meta.emoji}}</view>
+          <view class="rec-main">
+            <view class="rec-title">{{r.remark || r.expenseType}}</view>
+            <view class="rec-sub faint">{{r.payMember}} 付 · {{r.consumers.length}} 人均分</view>
+          </view>
+          <view class="rec-amounts">
+            <view class="num rec-amount">¥{{r.amountText}}</view>
+            <view class="rec-per faint">人均 ¥{{r.perText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!groups.length}}" class="empty">
+      <view class="empty-emoji">✏️</view>
+      <view class="empty-title">还没有记录</view>
+      <view class="empty-sub faint">点下方「记一笔」，把第一笔开销记下来</view>
+    </view>
+  </view>
+
+  <view style="height: 180rpx;"></view>
+
+  <!-- 底部双按钮 -->
+  <view class="footer safe-bottom" wx:if="{{!isShared}}">
+    <button wx:if="{{!isLocal}}" class="btn btn-ghost footer-btn" open-type="share">分享账单</button>
+    <button class="btn btn-primary footer-btn" bindtap="goEdit">记一笔</button>
+  </view>
+
+  <!-- 成员管理半屏 -->
+  <view wx:if="{{memberSheet}}" class="mask" bindtap="closeMembers" catchtouchmove="noop">
+    <view class="sheet safe-bottom" catchtap="noop">
+      <view class="sheet-title">成员管理</view>
+      <view class="ms-input row">
+        <input class="field ms-field" placeholder="新成员名字" maxlength="10" value="{{newMember}}" bindinput="onNewMember" confirm-type="done" bindconfirm="addMember" />
+        <view class="ms-add {{newMember ? '' : 'ms-add-off'}}" bindtap="addMember">添加</view>
+      </view>
+      <scroll-view scroll-y class="ms-list" enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{project.avatarListFull}}" wx:key="*this" class="ms-item between">
+          <view class="row">
+            <view class="avatar chip-a" style="background: {{item.color}};">{{item.initial}}</view>
+            <text class="ms-name">{{item.name}}</text>
+          </view>
+          <text class="ms-del" catchtap="removeMember" data-name="{{item.name}}">移除</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

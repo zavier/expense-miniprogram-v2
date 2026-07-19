@@ -1,0 +1,69 @@
+.page { padding: 24rpx 32rpx 0; }
+
+/* 顶区 */
+.header { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 0 28rpx; }
+.hello { font-size: 40rpx; font-weight: 600; }
+.sub { font-size: 24rpx; margin-top: 6rpx; }
+.me-avatar { width: 72rpx; height: 72rpx; font-size: 30rpx; }
+
+/* 概览 */
+.overview { display: flex; align-items: center; padding: 32rpx; margin-bottom: 24rpx; }
+.ov-item { flex: 1; }
+.ov-item:last-child { padding-left: 32rpx; }
+.ov-num { font-size: 44rpx; }
+.ov-label { font-size: 22rpx; margin-top: 8rpx; }
+.ov-div { width: 1rpx; height: 64rpx; background: var(--line); }
+
+/* 搜索 */
+.search {
+  display: flex; align-items: center;
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  height: 80rpx;
+  padding: 0 28rpx;
+  margin-bottom: 24rpx;
+}
+.search-icon { font-size: 32rpx; color: var(--ink3); margin-right: 12rpx; }
+.search-input { flex: 1; font-size: 28rpx; }
+
+/* 骨架 */
+.sk { padding: 32rpx; margin-bottom: 24rpx; }
+
+/* 账本卡 */
+.p-card { padding: 32rpx; margin-bottom: 24rpx; }
+.p-card-hover { background: #FAFAFD; }
+.p-card-archived { opacity: .55; }
+.p-name { font-size: 32rpx; font-weight: 600; display: flex; align-items: center; }
+.tag-archived {
+  font-size: 20rpx; font-weight: 500;
+  color: var(--ink3); background: var(--bg);
+  border-radius: 8rpx; padding: 4rpx 12rpx; margin-left: 12rpx;
+}
+.avatars { display: flex; align-items: center; }
+.mini-a { width: 44rpx; height: 44rpx; font-size: 20rpx; border: 3rpx solid #fff; box-sizing: border-box; }
+.more-a { background: var(--bg); color: var(--ink2); margin-left: -12rpx; border: 3rpx solid #fff; }
+.p-desc { font-size: 24rpx; margin-top: 10rpx; }
+.p-stats { margin: 24rpx 0 20rpx; font-size: 24rpx; }
+.p-total { font-size: 34rpx; }
+
+/* 新建占位 */
+.new-card {
+  display: flex; align-items: center; justify-content: center;
+  border: 2rpx dashed var(--ink3);
+  border-radius: var(--radius);
+  padding: 36rpx;
+  color: var(--ink2);
+  margin-bottom: 24rpx;
+}
+.new-card-hover { border-color: var(--brand); color: var(--brand); }
+.new-plus { font-size: 34rpx; margin-right: 12rpx; }
+.new-text { font-size: 28rpx; font-weight: 500; }
+
+/* 空状态 */
+.empty { text-align: center; padding: 96rpx 0 64rpx; }
+.empty-emoji { font-size: 80rpx; }
+.empty-title { font-size: 30rpx; font-weight: 600; margin-top: 24rpx; }
+.empty-sub { font-size: 24rpx; margin-top: 12rpx; }
+
+.list-bottom-gap { height: 120rpx; }

@@ -1,0 +1,31 @@
+<view class="tabbar safe-bottom">
+  <view class="tab {{selected === 0 ? 'on' : ''}}" bindtap="switchTab" data-path="/pages/project/list/list" data-index="0">
+    <view class="icon icon-books {{selected === 0 ? 'icon-on' : ''}}"><view class="icon-books-inner"></view></view>
+    <text class="label">账本</text>
+  </view>
+
+  <view class="tab tab-center" bindtap="onAdd">
+    <view class="plus"><view class="plus-v"></view><view class="plus-h"></view></view>
+    <text class="label center-label">记一笔</text>
+  </view>
+
+  <view class="tab {{selected === 1 ? 'on' : ''}}" bindtap="switchTab" data-path="/pages/mine/mine" data-index="1">
+    <view class="icon icon-me {{selected === 1 ? 'icon-on' : ''}}"><view class="icon-me-head"></view><view class="icon-me-body"></view></view>
+    <text class="label">我的</text>
+  </view>
+</view>
+
+<!-- 半屏：选择要记账的账本 -->
+<view wx:if="{{pickerShow}}" class="mask" bindtap="closePicker" catchtouchmove="noop">
+  <view class="sheet safe-bottom" catchtap="noop">
+    <view class="sheet-title">记到哪本账？</view>
+    <scroll-view scroll-y class="sheet-list" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{projects}}" wx:key="projectId" class="sheet-item" bindtap="pickProject" data-id="{{item.projectId}}">
+        <view class="sheet-item-name">{{item.projectName}}</view>
+        <view class="sheet-item-meta faint">{{item.totalMember}} 人 · 已记 {{item.totalRecord}} 笔</view>
+      </view>
+      <view wx:if="{{!projects.length}}" class="sheet-empty faint">还没有账本，先建一个吧</view>
+    </scroll-view>
+    <view class="sheet-new" bindtap="goCreate">＋ 新建账本</view>
+  </view>
+</view>

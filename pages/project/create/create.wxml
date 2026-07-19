@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="group card fade-up">
+    <view class="label">账本名称</view>
+    <input class="field" placeholder="例如：川西自驾 5 日游" maxlength="30" value="{{name}}" bindinput="onName" focus="{{true}}" />
+    <view class="count faint">{{name.length}}/30</view>
+
+    <view class="label" style="margin-top: 32rpx;">描述 <text class="faint label-opt">选填</text></view>
+    <input class="field" placeholder="一句话说明这个账本" maxlength="60" value="{{desc}}" bindinput="onDesc" />
+  </view>
+
+  <view class="group card fade-up">
+    <view class="label">成员</view>
+    <view class="hint faint">输入名字后点「添加」，谁花的钱就怎么算</view>
+    <view class="member-input row">
+      <input class="field member-field" placeholder="成员名字" maxlength="10" value="{{memberInput}}" bindinput="onMemberInput" confirm-type="done" bindconfirm="addMember" />
+      <view class="add-btn {{memberInput ? '' : 'add-btn-off'}}" bindtap="addMember">添加</view>
+    </view>
+    <view class="chips" wx:if="{{members.length}}">
+      <view wx:for="{{members}}" wx:key="*this" class="chip fade-up">
+        <view class="avatar chip-a" style="background: {{item.color}};">{{item.initial}}</view>
+        <text class="chip-name">{{item.name}}</text>
+        <text class="chip-x" catchtap="removeMember" data-index="{{index}}">×</text>
+      </view>
+    </view>
+    <view wx:else class="chips-empty faint">至少添加 1 位成员</view>
+  </view>
+
+  <view class="submit-area safe-bottom">
+    <button class="btn btn-primary" disabled="{{!canSubmit}}" bindtap="submit" loading="{{submitting}}">创建账本</button>
+  </view>
+</view>

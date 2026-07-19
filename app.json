@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/project/list/list",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/project/create/create",
+    "pages/project/detail/detail",
+    "pages/expense/edit/edit",
+    "pages/settlement/settlement",
+    "pages/stats/stats",
+    "pages/share/share"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F4F5F7",
+    "navigationBarTitleText": "拼账",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F5F7",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9BA1AF",
+    "selectedColor": "#5A5FE9",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      { "pagePath": "pages/project/list/list", "text": "账本" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "permission": {},
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
